@@ -1,0 +1,10 @@
+mysql_version
+8.4.7
+id	nom	age
+1	Amine SAFI	23
+2	Amal ALAOUI	22
+3	Samir RAMI	22
+id	brand	model	matricule	client_id
+1	Ford	Focus	12 A 2345	1
+2	Toyota	Yaris	45 B 6789	2
+3	Renault	Clio	78 C 9012	3

@@ -1,0 +1,11 @@
+{
+  "id" : 1,
+  "brand" : "Ford",
+  "model" : "Focus",
+  "matricule" : "12 A 2345",
+  "client" : {
+    "id" : 1,
+    "nom" : "Amine SAFI",
+    "age" : 23.0
+  }
+}

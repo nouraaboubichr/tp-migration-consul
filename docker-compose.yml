@@ -1,0 +1,77 @@
+services:
+  consul:
+    image: hashicorp/consul:1.21.5
+    command: ["agent", "-dev", "-ui", "-client=0.0.0.0"]
+    ports:
+      - "127.0.0.1:8500:8500"
+    healthcheck:
+      test: ["CMD", "consul", "members"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-tp-local}"
+      MYSQL_ROOT_HOST: "%"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "127.0.0.1:3309:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -e 'SELECT 1' Micro_ClientDB && mysql -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -e 'SELECT 1' Micro_VoitureDB"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  client:
+    build:
+      context: .
+      args:
+        MODULE: client
+    environment:
+      CONSUL_HOST: consul
+      SERVICE_HOST: client
+      DB_URL: "jdbc:mysql://mysql:3306/Micro_ClientDB?createDatabaseIfNotExist=true&serverTimezone=UTC"
+      DB_USER: root
+      DB_PASSWORD: "${MYSQL_ROOT_PASSWORD:-tp-local}"
+    ports:
+      - "127.0.0.1:8088:8088"
+    depends_on:
+      consul:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+  car:
+    build:
+      context: .
+      args:
+        MODULE: car
+    environment:
+      CONSUL_HOST: consul
+      SERVICE_HOST: car
+      DB_URL: "jdbc:mysql://mysql:3306/Micro_VoitureDB?createDatabaseIfNotExist=true&serverTimezone=UTC"
+      DB_USER: root
+      DB_PASSWORD: "${MYSQL_ROOT_PASSWORD:-tp-local}"
+    ports:
+      - "127.0.0.1:8082:8082"
+    depends_on:
+      consul:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+  gateway:
+    build:
+      context: .
+      args:
+        MODULE: gateway
+    environment:
+      CONSUL_HOST: consul
+      SERVICE_HOST: gateway
+    ports:
+      - "127.0.0.1:8888:8888"
+    depends_on:
+      consul:
+        condition: service_healthy
+volumes:
+  mysql-data:

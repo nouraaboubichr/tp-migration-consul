@@ -1,0 +1,13 @@
+[ {
+  "id" : 1,
+  "nom" : "Amine SAFI",
+  "age" : 23.0
+}, {
+  "id" : 2,
+  "nom" : "Amal ALAOUI",
+  "age" : 22.0
+}, {
+  "id" : 3,
+  "nom" : "Samir RAMI",
+  "age" : 22.0
+} ]

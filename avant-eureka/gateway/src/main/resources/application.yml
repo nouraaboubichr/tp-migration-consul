@@ -1,0 +1,32 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: SERVICE-GATEWAY
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: false
+              include-expression: "serviceId == 'SERVICE-CLIENT' || serviceId == 'SERVICE-VOITURE'"
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+    initial-instance-info-replication-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    instance-id: "${spring.application.name}:${server.port}"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: read-only

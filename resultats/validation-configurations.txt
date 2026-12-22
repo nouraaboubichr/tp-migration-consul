@@ -1,0 +1,19 @@
+Syntaxe YAML/XML valide :
+docker-compose.yml
+client/src/main/resources/application.yml
+avant-eureka/client/src/main/resources/application.yml
+avant-eureka/car/src/main/resources/application.yml
+avant-eureka/server_eureka/src/main/resources/application.yml
+avant-eureka/gateway/src/main/resources/application.yml
+car/src/main/resources/application.yml
+gateway/src/main/resources/application.yml
+pom.xml
+client/pom.xml
+avant-eureka/pom.xml
+car/pom.xml
+gateway/pom.xml
+avant-eureka/client/pom.xml
+avant-eureka/car/pom.xml
+avant-eureka/server_eureka/pom.xml
+avant-eureka/gateway/pom.xml
+Docker Compose non exécuté.

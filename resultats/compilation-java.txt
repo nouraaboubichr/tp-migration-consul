@@ -1,0 +1,21 @@
+warning: [options] system modules path not set in conjunction with -source 17
+warning: [options] system modules path not set in conjunction with -source 17
+warning: [options] system modules path not set in conjunction with -source 17
+1 warning
+eureka gateway compiled successfully
+warning: [options] system modules path not set in conjunction with -source 17
+1 warning
+eureka car compiled successfully
+warning: [options] system modules path not set in conjunction with -source 17
+1 warning
+eureka server_eureka compiled successfully
+warning: [options] system modules path not set in conjunction with -source 17
+1 warning
+eureka client compiled successfully
+warning: [options] system modules path not set in conjunction with -source 17
+1 warning
+consul client compiled successfully
+1 warning
+consul gateway compiled successfully
+1 warning
+consul car compiled successfully
