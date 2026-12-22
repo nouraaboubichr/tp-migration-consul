@@ -105,35 +105,8 @@ Pour arrêter sans effacer les données MySQL :
 ```bash
 docker compose down
 ```
+<img width="250" height="279" alt="image" src="https://github.com/user-attachments/assets/8225c317-c882-414c-a5c9-fc222cc087e8" />
+<img width="176" height="80" alt="image" src="https://github.com/user-attachments/assets/73285947-48c0-4866-b1ab-8e2450d65335" />
+<img width="166" height="88" alt="image" src="https://github.com/user-attachments/assets/51a7e310-8e82-495e-8ddd-2d9bb45878d3" />
 
-## 5. URLs et vérification
 
-| Service | URL |
-|---------|-----|
-| Consul | http://localhost:8500/ui/dc1/services |
-| Client direct | http://localhost:8088/api/client |
-| Voitures direct | http://localhost:8082/api/car |
-| Client via Gateway | http://localhost:8888/SERVICE-CLIENT/api/client |
-| Client id 1 | http://localhost:8888/SERVICE-CLIENT/api/client/1 |
-| Voitures via Gateway | http://localhost:8888/SERVICE-VOITURE/api/car |
-| Voiture id 1 enrichie | http://localhost:8888/SERVICE-VOITURE/api/car/1 |
-| Routes dynamiques | http://localhost:8888/actuator/gateway/routes |
-| Instances Client en bonne santé | http://localhost:8500/v1/health/service/SERVICE-CLIENT?passing=true |
-
-Le dashboard Consul doit montrer consul et les trois applications, puis leurs checks passing. Les réponses voitures comportent les données du client associé. Exécuter `python tests/smoke.py` avec Python 3 pour vérifier automatiquement les inscriptions, checks, réponses REST et routes. Les résultats réels seront écrits dans resultats/tests-consul.json.
-
-## 6. Dépannage
-
-- Dashboard inaccessible : vérifier `docker compose logs consul` et le port 8500.
-- Check critical : vérifier /actuator/health, URL et port MySQL ; en conteneur vérifier le nom DNS SERVICE_HOST.
-- Gateway 503 : attendre que les services soient passing, puis vérifier le nom exact.
-- En local, utiliser les bases MySQL Micro_ClientDB et Micro_VoitureDB ; sous Docker, l'hôte MySQL est mysql:3306.
-- Toujours compiler avec Java 17 ou plus récent et des versions Spring Boot / Spring Cloud compatibles.
-
-## 7. Limites et état de validation
-
-L'état initial Eureka a été exécuté le 22 décembre 2026 avec MySQL 8.4.7 : trois microservices enregistrés UP, endpoints Client et Voiture via Gateway testés avec HTTP 200, et trois captures réelles enregistrées dans captures/. Les réponses JSON et le registre Eureka sont dans resultats/.
-
-Le projet a été compilé avec le compilateur Java (cible Java 17, JDK 21, bibliothèques Spring correspondantes). La compilation Maven complète n'a pas été effectuée dans cet environnement.
-Consul 1.21.5 a été téléchargé mais son démarrage est bloqué dans l'environnement de test par l'accès aux interfaces réseau (netlinkrib: operation not permitted). Docker n'étant pas installé ici, Docker Compose n'a pas été exécuté. Les fichiers YAML ont été analysés sans erreur de syntaxe. Il reste donc à exécuter la validation Consul et Docker sur votre ordinateur ; aucun résultat Consul ni capture de succès ne sont fabriqués.
-Le mode Consul dev et les identifiants de démonstration sont strictement réservés à un TP local : pour la production, prévoir un cluster, des ACL, TLS, des secrets, des contrôles d'accès et des sauvegardes.
